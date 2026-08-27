@@ -1,9 +1,13 @@
 const express = require('express')
 const mongoose = require('mongoose')
 const ShortUrl = require('./models/shortUrl')
+require('dotenv').config();
 const app = express()
 
-mongoose.connect('mongodb+srv://shizapi2005_db_user:IMPbQXPZo7ObUiDh@cluster0.15kzzyg.mongodb.net/urlShortener?retryWrites=true&w=majority')
+mongoose.connect(process.env.MONGO_URI, {
+    useNewUrlParser: true,
+    useUnifiedTopology: true
+})
     .then(() => console.log('Connected to MongoDB'))
     .catch(err => console.error('MongoDb connection error:', err));
 
